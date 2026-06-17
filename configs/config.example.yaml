@@ -1,0 +1,31 @@
+# ─── LangGraph Corrective RAG Configuration ──────────────────────
+
+llm:
+  provider: "openai"              # openai | anthropic | vllm | ollama
+  model: "gpt-4o-mini"
+  base_url: null                  # Set for vLLM/Ollama (e.g. http://localhost:8000/v1)
+  api_key: null                   # Falls back to OPENAI_API_KEY env var
+  temperature: 0.1
+
+retriever:
+  type: "chroma"                  # chroma | pgvector | weaviate
+  collection: "documents"
+  persist_directory: "./chroma_db"
+  top_k: 5
+  embedding_model: "text-embedding-3-small"
+
+web_search:
+  provider: "duckduckgo"          # tavily | duckduckgo
+  api_key: null                   # Required for Tavily (TAVILY_API_KEY)
+  max_results: 3
+
+graph:
+  max_retries: 2                  # Max query rewrite + re-retrieve attempts
+  relevance_threshold: 0.7       # Min score to keep a chunk
+  hallucination_threshold: 0.8   # Min grounding score to accept answer
+
+langfuse:
+  enabled: false
+  host: "https://cloud.langfuse.com"
+  public_key: null                # LANGFUSE_PUBLIC_KEY
+  secret_key: null                # LANGFUSE_SECRET_KEY

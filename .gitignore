@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+configs/config.yaml
+chroma_db/
+*.log
